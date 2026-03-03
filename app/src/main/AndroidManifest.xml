@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.myproject">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <application
         android:allowBackup="true"
@@ -8,47 +12,49 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MyProject">
+        android:theme="@style/Theme.MyProject"
+        android:usesCleartextTraffic="true">
 
-        <!-- Launcher Activity -->
+        <!-- Launcher -->
         <activity
-            android:name=".ui.LoginActivity"
-            android:exported="true"
-            android:label="@string/title_activity_login"
-            android:theme="@style/Theme.MyProject">
+            android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Registration Activity -->
-        <activity
-            android:name=".ui.RegistrationActivity"
-            android:exported="true"
-            android:label="@string/title_activity_registration"
-            android:theme="@style/Theme.MyProject" />
+        <!-- Auth -->
+        <activity android:name=".ui.LoginActivity" android:exported="true" />
+        <activity android:name=".ui.RegistrationActivity" android:exported="true" />
+        <activity android:name=".ui.ForgetPasswordActivity" android:exported="true" />
 
-        <!-- Forget Password Activity -->
-        <activity
-            android:name=".ui.ForgetPasswordActivity"
-            android:exported="true"
-            android:label="@string/title_activity_forget_password"
-            android:theme="@style/Theme.MyProject" />
+        <!-- User Dashboard -->
+        <activity android:name=".ui.DashboardActivity" android:exported="true" />
 
-        <!-- Dashboard Activity -->
-        <activity
-            android:name=".ui.DashboardActivity"
-            android:exported="true"
-            android:label="@string/title_activity_dash_board"
-            android:theme="@style/Theme.MyProject" />
+        <!-- Admin Dashboard -->
+        <activity android:name=".ui.AdminDashboardActivity" android:exported="true" />
 
-        <!-- Main Activity (optional) -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.MyProject" />
+        <!-- Library -->
+        <activity android:name=".ui.LibraryDetailActivity" android:exported="true" />
+
+        <!-- Books -->
+        <activity android:name=".ui.BookDetailActivity" android:exported="true" />
+        <activity android:name=".ui.AddBookActivity" android:exported="true" />
+        <activity android:name=".ui.ViewBooksActivity" android:exported="true" />
+
+        <!-- Admin Operations -->
+        <activity android:name=".ui.IssueBooksActivity" android:exported="true" />
+        <activity android:name=".ui.ReturnBooksActivity" android:exported="true" />
+        <activity android:name=".ui.ManageUsersActivity" android:exported="true" />
+
+        <!-- Add Library & All Bookings -->
+        <activity android:name=".ui.AddLibraryActivity" android:exported="true" />
+        <activity android:name=".ui.AllBookingsActivity" android:exported="true" />
+
+        <!-- Booking History (User) -->
+        <activity android:name=".viewmodel.BookingHistory" android:exported="true" />
 
     </application>
 

@@ -9,8 +9,6 @@ class UserRepoImpl : UserRepository {
 
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
     private val database: FirebaseDatabase = FirebaseDatabase.getInstance()
-
-
     private val ref: DatabaseReference = database.getReference("LibraryUsers")
 
     override fun login(
@@ -36,32 +34,23 @@ class UserRepoImpl : UserRepository {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener {
                 if (it.isSuccessful) {
-                    callback(
-                        true,
-                        "Registration successful",
-                        auth.currentUser?.uid ?: ""
-                    )
+                    callback(true, "Registration successful", auth.currentUser?.uid ?: "")
                 } else {
-                    callback(
-                        false,
-                        it.exception?.message ?: "Registration failed",
-                        ""
-                    )
+                    callback(false, it.exception?.message ?: "Registration failed", "")
                 }
             }
     }
 
-    override fun forgetPassword(
+    override fun resetPassword(
         email: String,
-        callback: (Boolean, String) -> Unit
+        result: (Boolean, String) -> Unit
     ) {
         auth.sendPasswordResetEmail(email)
-            .addOnCompleteListener {
-                if (it.isSuccessful) {
-                    callback(true, "Reset email sent to $email")
-                } else {
-                    callback(false, it.exception?.message ?: "Failed to send reset email")
-                }
+            .addOnSuccessListener {
+                result(true, "Password reset email sent to $email")
+            }
+            .addOnFailureListener {
+                result(false, it.message ?: "Failed to send reset email")
             }
     }
 
@@ -77,20 +66,6 @@ class UserRepoImpl : UserRepository {
                 } else {
                     callback(false, it.exception?.message ?: "Database error")
                 }
-            }
-    }
-
-    override fun resetPassword(
-        email: String,
-        result: (Boolean, String) -> Unit
-    ) {
-        FirebaseAuth.getInstance()
-            .sendPasswordResetEmail(email)
-            .addOnSuccessListener {
-                result(true, "Password reset email sent")
-            }
-            .addOnFailureListener {
-                result(false, it.message ?: "Error occurred")
             }
     }
 }

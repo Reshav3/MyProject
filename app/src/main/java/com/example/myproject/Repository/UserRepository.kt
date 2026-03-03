@@ -16,19 +16,14 @@ interface UserRepository {
         callback: (Boolean, String, String) -> Unit
     )
 
-    fun forgetPassword(
+    fun resetPassword(
         email: String,
-        callback: (Boolean, String) -> Unit
+        result: (Boolean, String) -> Unit
     )
 
     fun addUserToDatabase(
         userId: String,
         model: UserModel,
         callback: (Boolean, String) -> Unit
-    )
-
-    fun resetPassword(
-        email: String,
-        result: (Boolean, String) -> Unit
     )
 }
